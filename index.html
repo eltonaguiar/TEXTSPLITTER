@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitKit - break text into pieces</title>
+  <meta name="description" content="SplitKit breaks long text into equal or fixed-size pieces. Copy each piece with one click. Works fully in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <div>
+          <h1>SplitKit</h1>
+          <p class="tagline">Break long text into ready-to-send pieces.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card input-card">
+      <div class="card-head">
+        <h2>Your text</h2>
+        <div class="stats" aria-live="polite">
+          <span><strong id="statChars">0</strong> characters</span>
+          <span><strong id="statWords">0</strong> words</span>
+          <span><strong id="statTokens">~0</strong> tokens (est.)</span>
+        </div>
+      </div>
+      <textarea id="sourceText" spellcheck="false" placeholder="Paste or type your text here..."></textarea>
+      <div class="input-foot">
+        <span id="tokenNote" class="hint">Token estimate: about 5.5 characters per token for prose, about 2 for code.</span>
+        <button type="button" id="clearBtn" class="btn btn-ghost">Clear text</button>
+      </div>
+    </section>
+
+    <section class="card control-card">
+      <div class="card-head">
+        <h2>Split settings</h2>
+      </div>
+
+      <div class="mode-row" role="tablist" aria-label="Split mode">
+        <button type="button" id="modeChars" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="chars">Max characters per piece</button>
+        <button type="button" id="modePieces" class="mode-tab" role="tab" aria-selected="false" data-mode="pieces">Fixed number of pieces</button>
+      </div>
+
+      <div class="field-row">
+        <label for="amount" id="amountLabel">Characters per piece</label>
+        <div class="field-control">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">-</button>
+          <input type="number" id="amount" min="1" step="1" value="4000" inputmode="numeric">
+          <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+        </div>
+      </div>
+
+      <div class="preset-block">
+        <p class="preset-title">Quick presets</p>
+        <div class="preset-group">
+          <span class="preset-label">By piece count</span>
+          <div class="preset-chips">
+            <button type="button" class="chip" data-mode="pieces" data-value="3">3 pieces</button>
+            <button type="button" class="chip" data-mode="pieces" data-value="5">5 pieces</button>
+            <button type="button" class="chip" data-mode="pieces" data-value="10">10 pieces</button>
+            <button type="button" class="chip" data-mode="pieces" data-value="20">20 pieces</button>
+          </div>
+        </div>
+        <div class="preset-group">
+          <span class="preset-label">By size</span>
+          <div class="preset-chips">
+            <button type="button" class="chip" data-mode="chars" data-value="1000">1,000 chars</button>
+            <button type="button" class="chip" data-mode="chars" data-value="2000">2,000 chars</button>
+            <button type="button" class="chip" data-mode="chars" data-value="4000">4,000 chars</button>
+            <button type="button" class="chip" data-mode="chars" data-value="10000">10,000 chars</button>
+            <button type="button" class="chip" data-mode="chars" data-value="50000">50,000 chars</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <span id="savedNote" class="hint">Your settings are saved in this browser only.</span>
+        <button type="button" id="resetSavedBtn" class="link-btn">Reset saved settings</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="splitBtn" class="btn btn-primary">Split text</button>
+      </div>
+      <p id="message" class="message" role="alert"></p>
+    </section>
+
+    <section class="card result-card">
+      <div class="card-head">
+        <h2>Pieces</h2>
+        <span id="pieceSummary" class="hint">Nothing split yet.</span>
+      </div>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>SplitKit runs fully in your browser. Your text is not uploaded anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
